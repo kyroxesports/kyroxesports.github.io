@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aba K Garney? – Free Fire Tournament</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Orbitron:wght@700;900&family=Exo+2:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ff-orange: #FF6B00;
+    --ff-red: #E8001D;
+    --ff-yellow: #FFD700;
+    --ff-dark: #0A0A0F;
+    --ff-dark2: #10101A;
+    --ff-card: rgba(255,107,0,0.06);
+    --ff-border: rgba(255,107,0,0.3);
+    --ff-glow: 0 0 20px rgba(255,107,0,0.4);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--ff-dark);
+    color: #fff;
+    font-family: 'Exo 2', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated background grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,107,0,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,107,0,0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 20px 60px;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, rgba(232,0,29,0.18) 0%, rgba(255,107,0,0.1) 40%, transparent 70%);
+    pointer-events: none;
+    animation: pulse 4s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: translateX(-50%) scale(1); opacity: 1; }
+    50% { transform: translateX(-50%) scale(1.1); opacity: 0.7; }
+  }
+
+  .badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--ff-red), var(--ff-orange));
+    color: #fff;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 6px 20px;
+    border-radius: 2px;
+    margin-bottom: 24px;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    animation: fadeSlideDown 0.6s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(2rem, 8vw, 5rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -1px;
+    animation: fadeSlideDown 0.7s ease 0.1s both;
+  }
+
+  .hero-title span {
+    display: block;
+    background: linear-gradient(135deg, var(--ff-orange), var(--ff-yellow));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 20px rgba(255,107,0,0.5));
+  }
+
+  .hero-sub {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: clamp(1.1rem, 4vw, 1.8rem);
+    font-weight: 600;
+    color: rgba(255,255,255,0.7);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-top: 10px;
+    animation: fadeSlideDown 0.7s ease 0.2s both;
+  }
+
+  .hero-desc {
+    max-width: 600px;
+    margin: 28px auto 0;
+    color: rgba(255,255,255,0.6);
+    font-size: 1rem;
+    line-height: 1.7;
+    animation: fadeSlideDown 0.7s ease 0.3s both;
+  }
+
+  /* Stats bar */
+  .stats-bar {
+    display: flex;
+    gap: 0;
+    margin-top: 50px;
+    border: 1px solid var(--ff-border);
+    border-radius: 4px;
+    overflow: hidden;
+    animation: fadeSlideDown 0.7s ease 0.4s both;
+  }
+
+  .stat {
+    flex: 1;
+    padding: 20px 28px;
+    text-align: center;
+    background: var(--ff-card);
+    border-right: 1px solid var(--ff-border);
+    backdrop-filter: blur(10px);
+  }
+  .stat:last-child { border-right: none; }
+
+  .stat-val {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--ff-orange);
+    filter: drop-shadow(0 0 8px rgba(255,107,0,0.5));
+  }
+
+  .stat-label {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+    margin-top: 4px;
+  }
+
+  .scroll-cta {
+    margin-top: 50px;
+    animation: bounce 2s ease-in-out infinite, fadeSlideDown 0.7s ease 0.5s both;
+    color: var(--ff-orange);
+    font-size: 1.5rem;
+    cursor: pointer;
+    animation: bounce 2s ease-in-out infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+  }
+
+  @keyframes fadeSlideDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Section */
+  .section {
+    position: relative;
+    z-index: 1;
+    padding: 80px 20px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--ff-orange);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--ff-border);
+  }
+
+  .section-title {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(1.4rem, 4vw, 2.2rem);
+    font-weight: 700;
+    margin-bottom: 40px;
+  }
+
+  /* Registration Form */
+  .form-card {
+    background: var(--ff-card);
+    border: 1px solid var(--ff-border);
+    border-radius: 6px;
+    padding: 40px;
+    backdrop-filter: blur(16px);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .form-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--ff-red), var(--ff-orange), var(--ff-yellow));
+  }
+
+  .form-grid {
+    display: grid;
+    gap: 28px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .form-label {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .form-label .num {
+    width: 22px;
+    height: 22px;
+    background: linear-gradient(135deg, var(--ff-red), var(--ff-orange));
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .form-label .req { color: var(--ff-red); }
+
+  .form-input, .form-textarea {
+    background: rgba(0,0,0,0.4);
+    border: 1px solid rgba(255,107,0,0.2);
+    border-radius: 4px;
+    color: #fff;
+    font-family: 'Exo 2', sans-serif;
+    font-size: 0.95rem;
+    padding: 14px 18px;
+    transition: all 0.25s;
+    outline: none;
+    width: 100%;
+  }
+
+  .form-input::placeholder, .form-textarea::placeholder {
+    color: rgba(255,255,255,0.2);
+  }
+
+  .form-input:focus, .form-textarea:focus {
+    border-color: var(--ff-orange);
+    background: rgba(255,107,0,0.07);
+    box-shadow: 0 0 0 3px rgba(255,107,0,0.1), 0 0 20px rgba(255,107,0,0.15);
+  }
+
+  .form-textarea {
+    resize: vertical;
+    min-height: 80px;
+  }
+
+  .players-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  @media (max-width: 600px) {
+    .players-grid { grid-template-columns: 1fr; }
+    .form-card { padding: 24px 18px; }
+    .stats-bar { flex-direction: column; }
+    .stat { border-right: none; border-bottom: 1px solid var(--ff-border); }
+    .stat:last-child { border-bottom: none; }
+  }
+
+  /* Divider */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 8px 0;
+    color: rgba(255,107,0,0.4);
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(255,107,0,0.2);
+  }
+
+  /* Submit Button */
+  .btn-submit {
+    margin-top: 10px;
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(135deg, var(--ff-red) 0%, var(--ff-orange) 100%);
+    border: none;
+    border-radius: 4px;
+    color: #fff;
+    font-family: 'Orbitron', monospace;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.25s;
+    clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-submit::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+
+  .btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(255,107,0,0.5);
+  }
+
+  .btn-submit:hover::before { opacity: 1; }
+  .btn-submit:active { transform: translateY(0); }
+
+  /* QR Section */
+  .qr-section {
+    background: var(--ff-card);
+    border: 1px solid var(--ff-border);
+    border-radius: 6px;
+    padding: 40px;
+    text-align: center;
+    backdrop-filter: blur(16px);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .qr-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--ff-yellow), var(--ff-orange));
+  }
+
+  .qr-box {
+    width: 220px;
+    height: 220px;
+    margin: 24px auto;
+    border: 2px solid var(--ff-border);
+    border-radius: 6px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .qr-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: #aaa;
+  }
+
+  .qr-placeholder svg { opacity: 0.4; }
+
+  #qrUploadLabel {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    padding: 10px 24px;
+    background: rgba(255,107,0,0.12);
+    border: 1px solid var(--ff-border);
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--ff-orange);
+    transition: all 0.2s;
+  }
+
+  #qrUploadLabel:hover {
+    background: rgba(255,107,0,0.2);
+    box-shadow: var(--ff-glow);
+  }
+
+  #qrUpload { display: none; }
+
+  #qrImage {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: none;
+  }
+
+  .qr-note {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.4);
+    margin-top: 12px;
+    letter-spacing: 1px;
+  }
+
+  /* Success modal */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .modal-overlay.active { display: flex; }
+
+  .modal {
+    background: var(--ff-dark2);
+    border: 1px solid var(--ff-border);
+    border-radius: 8px;
+    padding: 50px 40px;
+    max-width: 480px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    animation: modalIn 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  }
+
+  @keyframes modalIn {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .modal::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--ff-red), var(--ff-orange), var(--ff-yellow));
+  }
+
+  .modal-icon {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    animation: iconPop 0.5s cubic-bezier(0.34,1.56,0.64,1) 0.2s both;
+  }
+
+  @keyframes iconPop {
+    from { transform: scale(0) rotate(-30deg); }
+    to { transform: scale(1) rotate(0); }
+  }
+
+  .modal h2 {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.5rem;
+    color: var(--ff-orange);
+    margin-bottom: 12px;
+  }
+
+  .modal p {
+    color: rgba(255,255,255,0.6);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 28px;
+  }
+
+  .modal-squad {
+    background: rgba(255,107,0,0.1);
+    border: 1px solid var(--ff-border);
+    border-radius: 4px;
+    padding: 12px 20px;
+    margin-bottom: 24px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--ff-yellow);
+  }
+
+  .btn-close {
+    padding: 12px 36px;
+    background: linear-gradient(135deg, var(--ff-red), var(--ff-orange));
+    border: none;
+    border-radius: 4px;
+    color: #fff;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-close:hover { box-shadow: 0 4px 20px rgba(255,107,0,0.4); transform: translateY(-1px); }
+
+  /* Footer */
+  footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 40px 20px;
+    color: rgba(255,255,255,0.2);
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    border-top: 1px solid rgba(255,107,0,0.1);
+  }
+
+  footer span { color: var(--ff-orange); }
+
+  /* Flame particles */
+  .particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .particle {
+    position: absolute;
+    bottom: -20px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--ff-orange);
+    animation: rise linear infinite;
+    opacity: 0;
+  }
+
+  @keyframes rise {
+    0% { transform: translateY(0) scale(1); opacity: 0.6; }
+    100% { transform: translateY(-100vh) scale(0); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Particle bg -->
+<div class="particles" id="particles"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="badge">⚡ Free Fire Squad Tournament</div>
+  <h1 class="hero-title">
+    <span>ABA K GARNEY?</span>
+  </h1>
+  <p class="hero-sub">Drop. Fight. Dominate.</p>
+  <p class="hero-desc">
+    Drop into the battlefield and fight for survival! Fast reflexes, sharp aim, squad coordination — outsmart your rivals, dominate the arena, and claim victory as the last squad standing.
+  </p>
+
+  <div class="stats-bar">
+    <div class="stat">
+      <div class="stat-val">5</div>
+      <div class="stat-label">Players/Squad</div>
+    </div>
+    <div class="stat">
+      <div class="stat-val">BR</div>
+      <div class="stat-label">Battle Royale</div>
+    </div>
+    <div class="stat">
+      <div class="stat-val">FF</div>
+      <div class="stat-label">Free Fire</div>
+    </div>
+  </div>
+
+  <div class="scroll-cta">▼</div>
+</section>
+
+<!-- REGISTRATION FORM -->
+<section class="section">
+  <div class="section-label">Register Now</div>
+  <h2 class="section-title">Squad Registration</h2>
+
+  <div class="form-card">
+    <div class="form-grid" id="regForm">
+
+      <!-- 1. Squad Name -->
+      <div class="form-group">
+        <label class="form-label"><span class="num">1</span> Squad Name <span class="req">*</span></label>
+        <input type="text" class="form-input" id="squadName" placeholder="Enter your squad name..." required>
+      </div>
+
+      <!-- 2. Captain -->
+      <div class="form-group">
+        <label class="form-label"><span class="num">2</span> Captain / In-Game Leader <span class="req">*</span></label>
+        <textarea class="form-textarea" id="captain" placeholder="Full Name | Contact Number | Email | Game Username | UID" required></textarea>
+      </div>
+
+      <div class="divider">Squad Players</div>
+
+      <!-- 3–6. Players -->
+      <div class="players-grid">
+        <div class="form-group">
+          <label class="form-label"><span class="num">3</span> Player 2 <span class="req">*</span></label>
+          <input type="text" class="form-input" id="p2" placeholder="Full Name | Username | UID" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label"><span class="num">4</span> Player 3 <span class="req">*</span></label>
+          <input type="text" class="form-input" id="p3" placeholder="Full Name | Username | UID" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label"><span class="num">5</span> Player 4 <span class="req">*</span></label>
+          <input type="text" class="form-input" id="p4" placeholder="Full Name | Username | UID" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label"><span class="num">6</span> Player 5 <span class="req">*</span></label>
+          <input type="text" class="form-input" id="p5" placeholder="Full Name | Username | UID" required>
+        </div>
+      </div>
+
+      <!-- 7. Emergency Contact -->
+      <div class="form-group">
+        <label class="form-label"><span class="num">7</span> Emergency Contact (backup from team) <span class="req">*</span></label>
+        <input type="text" class="form-input" id="emergency" placeholder="Name | Contact Number | Role in Team" required>
+      </div>
+
+      <button class="btn-submit" onclick="submitForm()">⚡ Register Squad Now</button>
+    </div>
+  </div>
+</section>
+
+<!-- QR CODE SECTION -->
+<section class="section" style="padding-top: 0;">
+  <div class="section-label">Payment / Entry Fee</div>
+  <h2 class="section-title">Scan to Pay</h2>
+
+  <div class="qr-section">
+    <p style="color: rgba(255,255,255,0.55); font-size: 0.95rem; line-height: 1.7;">
+      After filling the registration form, scan the QR code below to complete your entry fee payment. Send the payment screenshot to the organizer to confirm your squad's slot.
+    </p>
+
+    <div class="qr-box" id="qrBox">
+      <div class="qr-placeholder" id="qrPlaceholder">
+        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#FF6B00" stroke-width="1.5">
+          <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+          <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="3" height="3"/>
+          <rect x="19" y="14" width="2" height="2"/><rect x="14" y="19" width="2" height="2"/>
+          <rect x="18" y="19" width="3" height="2"/><rect x="19" y="17" width="2" height="2"/>
+        </svg>
+        <span style="font-size: 0.75rem; color: rgba(255,255,255,0.3); letter-spacing: 1px;">YOUR QR HERE</span>
+      </div>
+      <img id="qrImage" src="" alt="QR Code">
+    </div>
+
+    <label id="qrUploadLabel" for="qrUpload">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/>
+        <line x1="12" y1="3" x2="12" y2="15"/>
+      </svg>
+      Upload Your QR Code
+    </label>
+    <input type="file" id="qrUpload" accept="image/*" onchange="loadQR(event)">
+
+    <p class="qr-note">Organizer: upload your payment QR image above</p>
+  </div>
+</section>
+
+<!-- Success Modal -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-icon">🔥</div>
+    <h2>Squad Registered!</h2>
+    <div class="modal-squad" id="modalSquad">—</div>
+    <p>Your squad has been registered for the <strong>Aba K Garney? Free Fire Tournament</strong>. Make sure to complete your payment and send the screenshot to the organizer to secure your slot!</p>
+    <button class="btn-close" onclick="closeModal()">Got It, Let's Go!</button>
+  </div>
+</div>
+
+<footer>
+  <p>⚡ <span>ABA K GARNEY?</span> — Free Fire Squad Tournament &nbsp;|&nbsp; All rights reserved</p>
+</footer>
+
+<script>
+  // Particles
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.animationDuration = (4 + Math.random() * 8) + 's';
+    p.style.animationDelay = (Math.random() * 8) + 's';
+    p.style.width = p.style.height = (2 + Math.random() * 4) + 'px';
+    const colors = ['#FF6B00', '#E8001D', '#FFD700'];
+    p.style.background = colors[Math.floor(Math.random() * colors.length)];
+    container.appendChild(p);
+  }
+
+  // QR Upload
+  function loadQR(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      document.getElementById('qrImage').src = ev.target.result;
+      document.getElementById('qrImage').style.display = 'block';
+      document.getElementById('qrPlaceholder').style.display = 'none';
+      document.getElementById('qrUploadLabel').textContent = '✓ QR Uploaded!';
+    };
+    reader.readAsDataURL(file);
+  }
+
+  // Form Submit
+  function submitForm() {
+    const fields = ['squadName','captain','p2','p3','p4','p5','emergency'];
+    let allFilled = true;
+    fields.forEach(id => {
+      const el = document.getElementById(id);
+      if (!el.value.trim()) {
+        el.style.borderColor = '#E8001D';
+        el.style.boxShadow = '0 0 0 3px rgba(232,0,29,0.15)';
+        allFilled = false;
+      } else {
+        el.style.borderColor = '';
+        el.style.boxShadow = '';
+      }
+    });
+
+    if (!allFilled) {
+      alert('⚠️ Please fill all required fields!');
+      return;
+    }
+
+    const squadName = document.getElementById('squadName').value.trim();
+    document.getElementById('modalSquad').textContent = '🏆 ' + squadName;
+    document.getElementById('modalOverlay').classList.add('active');
+  }
+
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('active');
+    // Reset form
+    ['squadName','captain','p2','p3','p4','p5','emergency'].forEach(id => {
+      document.getElementById(id).value = '';
+    });
+  }
+
+  // Smooth scroll for arrow
+  document.querySelector('.scroll-cta').addEventListener('click', () => {
+    document.querySelector('.section').scrollIntoView({ behavior: 'smooth' });
+  });
+</script>
+</body>
+</html>
